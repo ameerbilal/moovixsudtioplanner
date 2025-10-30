@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المستودع - Moovix Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">🎥 Moovix Studio Planer</div>
+        <nav class="nav-links">
+            <a href="index.html">الطلبات الحالية</a>
+            <a href="inventory.html">المستودع</a>
+            <a href="history.html">الطلبات السابقة</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="modal-overlay" id="inventory-modal-overlay">
+            <div class="modal-sidebar">
+                <h3>أضف معدة جديدة</h3>
+                
+                <label for="itemCategory">تصنيف المعدة:</label>
+                <select id="itemCategory" onchange="showItemForm(this.value)">
+                    <option value="">-- اختر التصنيف --</option>
+                    <option value="camera">كاميرا 📸</option>
+                    <option value="mic">مايكروفون 🎤</option>
+                    <option value="lighting">إضاءة 💡</option>
+                    <option value="other">معدات أخرى ⚙️</option>
+                </select>
+
+                <form id="item-add-form" style="margin-top: 20px;">
+                    <label for="itemName">الاسم:</label>
+                    <input type="text" id="itemName" required>
+
+                    <div id="camera-type-field" style="display: none;">
+                        <label for="cameraModel">النوع/الموديل:</label>
+                        <input type="text" id="cameraModel">
+                    </div>
+
+                    <label for="itemImage">صورة للمعدة:</label>
+                    <input type="file" id="itemImage" accept="image/*" class="file-input">
+                    
+                    <button type="submit" class="btn-primary">إضافة المعدة</button>
+                </form>
+            </div>
+        </div>
+
+        <section class="section-inventory" style="flex: 3;">
+            <h2>🛠️ قائمة المعدات المتوفرة</h2>
+            <div id="inventory-list">
+                <div class="inventory-item">
+                    <img src="placeholder.jpg" alt="كاميرا سوني A7">
+                    <h4>كاميرا سوني A7</h4>
+                    <p>النوع: Full Frame</p>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <button class="add-btn-round" id="open-modal-btn">+</button>
+
+    <script src="script.js"></script>
+</body>
+</html>

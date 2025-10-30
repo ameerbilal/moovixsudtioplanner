@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moovix Studio Planer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">🎥 Moovix Studio Planer</div>
+        <nav class="nav-links">
+            <a href="index.html">الطلبات الحالية</a>
+            <a href="inventory.html">المستودع</a>
+            <a href="history.html">الطلبات السابقة</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <section class="section-form">
+            <h2>➕ إضافة طلب تصوير جديد</h2>
+            <form id="new-order-form">
+                
+                <label for="customerName">اسم الزبون:</label>
+                <input type="text" id="customerName" required>
+
+                <label for="phoneNumber">رقم الهاتف:</label>
+                <div style="display: flex; gap: 5px;">
+                    <input type="text" value="+962" style="width: 70px; flex-grow: 0;" readonly>
+                    <input type="tel" id="phoneNumber" placeholder="7XXXXXXXX" pattern="[0-9]{9}" required>
+                </div>
+
+                <label for="orderType">نوع الطلب:</label>
+                <select id="orderType" required>
+                    <option value="">-- اختر النوع --</option>
+                    <option value="عادي">عادي</option>
+                    <option value="VIP">VIP</option>
+                    <option value="Product">Product</option>
+                </select>
+
+                <label for="shootDate">تاريخ التصوير:</label>
+                <input type="date" id="shootDate" required>
+
+                <label>وقت التصوير (من - إلى):</label>
+                <div style="display: flex; gap: 10px;">
+                    <input type="time" id="startTime" required>
+                    <input type="time" id="endTime" required>
+                </div>
+                
+                <label for="cameraType">نوع الكاميرا:</label>
+                <select id="cameraType" required>
+                    <option value="">-- اختر الكاميرا --</option>
+                </select>
+                
+                <label for="lightingType">نوع الإضاءة:</label>
+                <select id="lightingType" required>
+                    <option value="">-- اختر الإضاءة --</option>
+                </select>
+
+                <label for="otherGear">معدات أخرى (اختياري):</label>
+                <select id="otherGear">
+                    <option value="">-- اختر معدات إضافية --</option>
+                </select>
+                
+                <label for="photographerName">اسم المصور:</label>
+                <input type="text" id="photographerName" required>
+
+                <button type="submit" class="btn-primary">إضافة الطلب</button>
+            </form>
+        </section>
+
+        <section class="section-list">
+            <h2>📝 قائمة الطلبات الحالية</h2>
+            <div id="current-orders-list">
+                <div class="order-list-item">
+                    <h4>مثال: محمد أحمد (VIP)</h4>
+                    <p>تاريخ: 2025-10-30 | الوقت: 10:00 - 12:00</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
